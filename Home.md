@@ -6,7 +6,7 @@ This wiki supplements the official documentation with answers to common question
 
 ## Frequently Asked Questions
 
-Start with the **[Frequently Asked Questions](Innovation-Sandbox-on-AWS-FAQs)**, covering deployment, identity, leases, SCPs, account cleanup, cost management, and troubleshooting.
+Start with the **[Frequently Asked Questions](FAQs)**, covering deployment, identity, leases, SCPs, account cleanup, cost management, and troubleshooting.
 
 ## Getting Started
 

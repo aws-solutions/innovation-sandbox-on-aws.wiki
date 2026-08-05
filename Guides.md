@@ -1,8 +1,6 @@
 # Guides
 
-Practical, scenario-specific guidance for deploying and operating Innovation Sandbox on AWS (ISB). Each top-level section below is a self-contained guide. Use GitHub's table of contents (the list icon at the top of this page) to jump to a specific guide or subsection.
-
-For general questions, see the [Frequently Asked Questions](Innovation-Sandbox-on-AWS-FAQs). For official documentation, see the [Implementation Guide](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/solution-overview.html).
+Practical, scenario-specific guidance for deploying and operating Innovation Sandbox on AWS (ISB). For official, comprehensive documentation, see the [Implementation Guide](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/solution-overview.html).
 
 ---
 

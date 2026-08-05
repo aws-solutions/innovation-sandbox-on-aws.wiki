@@ -8,6 +8,10 @@ This wiki supplements the official documentation with answers to common question
 
 Start with the **[Frequently Asked Questions](FAQs)**, covering deployment, identity, leases, SCPs, account cleanup, cost management, and troubleshooting.
 
+## Guides
+
+The **[Guides](Guides)** page collects practical, scenario-specific guidance that goes deeper than the FAQ: deploying over Landing Zone Accelerator, deploying alongside AWS Control Tower, strengthening sandbox isolation with RCPs and SCPs, moving prototypes from sandbox to production, along with deployment and configuration tips.
+
 ## Getting Started
 
 - [Solution landing page](https://aws.amazon.com/solutions/implementations/innovation-sandbox-on-aws/)

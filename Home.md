@@ -2,7 +2,7 @@
 
 Welcome! Innovation Sandbox on AWS (ISB) enables cloud administrators to automate the management of temporary AWS sandbox environments. It provides self-service, time-boxed, budget-controlled sandbox accounts with built-in guardrails, automated cleanup, and account recycling.
 
-This wiki supplements the official documentation with answers to common questions and practical guidance from the team and the community.
+This wiki supplements the [official documentation](https://aws.amazon.com/solutions/implementations/innovation-sandbox-on-aws/) with answers to common questions and practical guidance from the team and the community.
 
 ## Frequently Asked Questions
 

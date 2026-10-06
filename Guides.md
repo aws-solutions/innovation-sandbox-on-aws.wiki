@@ -1,6 +1,12 @@
-# Guides
-
 Practical, scenario-specific guidance for deploying and operating Innovation Sandbox on AWS (ISB). For official, comprehensive documentation, see the [Implementation Guide](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/solution-overview.html).
+
+## Table of contents
+
+1. [Deploying over Landing Zone Accelerator](#deploying-over-landing-zone-accelerator)
+2. [Deploying alongside AWS Control Tower](#deploying-alongside-aws-control-tower)
+3. [Strengthening sandbox isolation and outbound access restrictions](#strengthening-sandbox-isolation-and-outbound-access-restrictions)
+4. [Moving prototypes to production](#moving-prototypes-to-production)
+5. [Deployment tips](#deployment-tips)
 
 ---
 
@@ -54,7 +60,7 @@ This configuration creates an "Innovation Sandbox" OU that is managed by LZA, wi
 > Because the nested OUs are created by the ISB AccountPool stack (not by LZA), you must do this in two stages:
 >
 > 1. First, add only the "Innovation Sandbox" parent OU to `organization-config.yaml` and run the LZA pipeline.
-> 2. Deploy the AccountPool stack (see below), which creates the nested OUs.
+> 2. Deploy the AccountPool stack (see [section 3](#3-deploy-isb-stacks-in-the-proper-accounts)), which creates the nested OUs.
 > 3. Then go back to `organization-config.yaml`, add all the nested OUs with `ignore: true`, and run the LZA pipeline again.
 >
 > When deploying the AccountPool stack, use the Innovation Sandbox OU ID (created by LZA in step 1) as the Parent OU ID parameter.
@@ -82,11 +88,11 @@ Deploy the four Innovation Sandbox stacks as follows:
 |---|---|---|
 | AccountPool | LZA management account (root) | Namespace must match the ignored OU names. Hub account ID is the account LZA created. Parent OU ID is the Innovation Sandbox OU created by LZA. ISB managed regions should match LZA enabled regions. Do not enable Control Tower registration on the AccountPool OU or its nested OUs. |
 | IDC | LZA management account (root) | Same as standard deployment. |
-| Data | Innovation Sandbox Hub account | Created by LZA in step 2. |
-| Compute | Innovation Sandbox Hub account | Created by LZA in step 2. |
+| Data | Innovation Sandbox Hub account | Created by LZA in [step 2](#2-create-a-dedicated-hub-account-through-lza). |
+| Compute | Innovation Sandbox Hub account | Created by LZA in [step 2](#2-create-a-dedicated-hub-account-through-lza). |
 
 > [!IMPORTANT]
-> After the AccountPool stack creates the nested OUs, go back to `organization-config.yaml`, add all the nested OUs with `ignore: true`, and run the LZA pipeline again (as described in section 1).
+> After the AccountPool stack creates the nested OUs, go back to `organization-config.yaml`, add all the nested OUs with `ignore: true`, and run the LZA pipeline again (as described in [section 1](#1-lza-requires-accounts-to-be-fixed-inside-their-ou)).
 
 ### 4. Create sandbox accounts outside of LZA
 
@@ -271,7 +277,9 @@ You have three options, in order of preference:
 3. **Enroll everything and ignore drift.** Workable but noisy; drift notifications lose their signal value.
 
 > [!NOTE]
-> **Cost tip:** Sandbox account resources change constantly and are never production workloads. Avoid enabling AWS Config recording in sandbox accounts; configuration item churn from constant resource creation and cleanup generates cost without governance benefit.
+> **Cost tip**
+>
+> Sandbox account resources change constantly and are never production workloads. Avoid enabling AWS Config recording in sandbox accounts; configuration item churn from constant resource creation and cleanup generates cost without governance benefit.
 
 ### Using Account Factory for the account pool
 
@@ -313,30 +321,30 @@ Sample RCP that protects resources in non-sandbox OUs from requests originating 
 
 ```json
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "DenyAccessFromSandboxOU",
-            "Effect": "Deny",
-            "Principal": "*",
-            "Action": [
-                "s3:*",
-                "sts:*",
-                "kms:*"
-            ],
-            "Resource": "*",
-            "Condition": {
-                "ForAnyValue:StringLike": {
-                    "aws:PrincipalOrgPaths": [
-                        "<org-id>/<root-id>/<sandbox-ou-id>/*"
-                    ]
-                },
-                "Bool": {
-                    "aws:PrincipalIsAWSService": "false"
-                }
-            }
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyAccessFromSandboxOU",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "s3:*",
+        "sts:*",
+        "kms:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ForAnyValue:StringLike": {
+          "aws:PrincipalOrgPaths": [
+            "<org-id>/<root-id>/<sandbox-ou-id>/*"
+          ]
+        },
+        "Bool": {
+          "aws:PrincipalIsAWSService": "false"
         }
-    ]
+      }
+    }
+  ]
 }
 ```
 
@@ -380,7 +388,7 @@ Sample SCP that restricts sandbox users from accessing resources outside designa
 This policy denies S3 and STS actions unless the target resource belongs to the specified OUs (and their sub-OUs). It uses `aws:ResourceOrgPaths` with `ForAllValues:StringNotLike` to evaluate the target resource's location: if the resource is outside the allowed OUs, the action is denied. When attached to a sandbox OU, this SCP creates a perimeter that prevents sandbox users from reaching resources in production or other non-sandbox OUs, regardless of their IAM permissions or what the target resource's policies allow.
 
 > [!NOTE]
-> When adding custom SCPs, attach them as separate policies to the OUs rather than editing the ISB-managed SCPs. Separate policies survive ISB stack updates. See the FAQ section on SCPs and guardrails for details.
+> When adding custom SCPs, attach them as separate policies to the OUs rather than editing the ISB-managed SCPs. Separate policies survive ISB stack updates. See [Can we apply additional SCPs to sandbox accounts?](FAQs#q-can-we-apply-additional-scps-to-sandbox-accounts) in the FAQ for details.
 
 ---
 
@@ -401,7 +409,7 @@ Extract the prototype code from the sandbox and commit it to a centralized code 
 
 ### Option 2: Account migration approach
 
-Use ISB's Eject Account feature to remove the entire sandbox account from ISB management and move it into a development OU, preserving all existing resources and configuration. See the FAQ's lifecycle section for the mechanics of ejection.
+Use ISB's Eject Account feature to remove the entire sandbox account from ISB management and move it into a development OU, preserving all existing resources and configuration. See [Can a sandbox account be promoted into a long-lived account?](FAQs#q-can-a-sandbox-account-be-promoted-into-a-long-lived-account-dev-test-or-production) in the FAQ for the mechanics of ejection.
 
 - **Strengths:** Fastest path, no rebuild, all deployed infrastructure retained
 - **Trade-offs:** Governance controls must be retrofitted onto the account (your standard OU guardrails, access management, compliance tooling), and the pattern scales less well for larger, multi-team scenarios
@@ -410,7 +418,7 @@ The right choice depends on prototype complexity, timeline, governance requireme
 
 ---
 
-## Deployment tips and troubleshooting
+## Deployment tips
 
 Practical tips for deployment and configuration.
 
@@ -422,11 +430,11 @@ A brand-new account has artificially low Lambda concurrency limits that may bloc
 
 ISB requires groups with specific names. The solution creates local instances of these groups in IAM Identity Center at deployment, but when federating you need to create groups with the same names in your upstream identity provider and ensure they sync to Identity Center:
 
-- `<NAMESPACE>_IsbAdminsGroup`
-- `<NAMESPACE>_IsbManagersGroup`
-- `<NAMESPACE>_IsbUsersGroup`
+- `<namespace>_IsbAdminsGroup`
+- `<namespace>_IsbManagersGroup`
+- `<namespace>_IsbUsersGroup`
 
-Where `NAMESPACE` is the value of the Namespace parameter in your ISB IDC stack.
+Where `<namespace>` is the value of the Namespace parameter in your ISB IDC stack.
 
 ### Identity Center SAML attribute mapping
 

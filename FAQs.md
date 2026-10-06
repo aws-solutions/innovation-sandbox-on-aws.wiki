@@ -1,28 +1,26 @@
-# Innovation Sandbox on AWS – Frequently Asked Questions (FAQs)
+Answers to common questions about evaluating, deploying, and operating Innovation Sandbox on AWS.
 
-*Answers to common questions about evaluating, deploying, and operating Innovation Sandbox on AWS.*
+## Table of contents
 
-## Table of Contents
-
-1. [General Information](#1-general-information)
-2. [Features & Benefits](#2-features--benefits)
-3. [Use Cases](#3-use-cases)
-4. [Deployment & Prerequisites](#4-deployment--prerequisites)
-5. [Identity & Access Management](#5-identity--access-management)
-6. [Leases, Accounts & Lifecycle](#6-leases-accounts--lifecycle)
-7. [Blueprints & Customization](#7-blueprints--customization)
-8. [SCPs & Guardrails](#8-scps--guardrails)
-9. [Account Cleanup & AWS Nuke](#9-account-cleanup--aws-nuke)
-10. [Cost, Billing & Credits](#10-cost-billing--credits)
-11. [Integration with Landing Zones & Control Tower](#11-integration-with-landing-zones--control-tower)
-12. [Multi-Org, Multi-Instance & Scale](#12-multi-org-multi-instance--scale)
-13. [Upgrading, Roadmap & Support](#13-upgrading-roadmap--support)
+1. [General information](#1-general-information)
+2. [Features & benefits](#2-features--benefits)
+3. [Use cases](#3-use-cases)
+4. [Deployment & prerequisites](#4-deployment--prerequisites)
+5. [Identity & access management](#5-identity--access-management)
+6. [Leases, accounts & lifecycle](#6-leases-accounts--lifecycle)
+7. [Blueprints & customization](#7-blueprints--customization)
+8. [SCPs & guardrails](#8-scps--guardrails)
+9. [Account cleanup & AWS Nuke](#9-account-cleanup--aws-nuke)
+10. [Cost, billing & credits](#10-cost-billing--credits)
+11. [Integration with landing zones & Control Tower](#11-integration-with-landing-zones--control-tower)
+12. [Multi-org, multi-instance & scale](#12-multi-org-multi-instance--scale)
+13. [Upgrading, roadmap & support](#13-upgrading-roadmap--support)
 14. [Troubleshooting](#14-troubleshooting)
-15. [Additional Resources](#15-additional-resources)
+15. [Additional resources](#15-additional-resources)
 
 ---
 
-## 1. General Information
+## 1. General information
 
 ### Q: What is Innovation Sandbox on AWS?
 
@@ -30,7 +28,7 @@ Innovation Sandbox on AWS (ISB) automates the provisioning, governance, and life
 
 ### Q: Is Innovation Sandbox an AWS service?
 
-No, it is not a managed AWS service. Innovation Sandbox on AWS is a packaged software product that is created, maintained, and supported by AWS. It receives regular feature releases and security updates, and customers deploy it into their own AWS accounts using CloudFormation. Customers with an AWS Support plan can open support cases against the product just as they would for an AWS service (support plan levels apply; see "Is Innovation Sandbox supported?" below).
+No, it is not a managed AWS service. Innovation Sandbox on AWS is a packaged software product that is created, maintained, and supported by AWS. It receives regular feature releases and security updates, and customers deploy it into their own AWS accounts using CloudFormation. Customers with an AWS Support plan can open support cases against the product just as they would for an AWS service (support plan levels apply; see [Is Innovation Sandbox supported?](#q-is-innovation-sandbox-supported) below).
 
 ### Q: In what regions does Innovation Sandbox work?
 
@@ -38,7 +36,7 @@ For a list of supported regions where Innovation Sandbox can be deployed, see th
 
 ### Q: Does Innovation Sandbox require AWS Control Tower?
 
-No. ISB requires AWS Organizations but does not require AWS Control Tower. Innovation Sandbox can be deployed in an organization that has Control Tower enabled, with some coexistence considerations (OU governance and drift detection). See [Integration with Landing Zones & Control Tower](#11-integration-with-landing-zones--control-tower).
+No. ISB requires AWS Organizations but does not require AWS Control Tower. Innovation Sandbox can be deployed in an organization that has Control Tower enabled, with some coexistence considerations (OU governance and drift detection). See [Integration with landing zones & Control Tower](#11-integration-with-landing-zones--control-tower).
 
 ### Q: What is the difference between Innovation Sandbox and Landing Zone Accelerator (LZA)?
 
@@ -62,11 +60,11 @@ Yes. Innovation Sandbox is open source, released under the [Apache 2.0 license o
 
 Note that while the code is publicly available, AWS operates the GitHub repository a bit differently than more typical open source projects. Users are encouraged to submit [issues and pull requests](https://github.com/aws-solutions/innovation-sandbox-on-aws/issues), but AWS does not merge public PRs directly. All changes go through AWS's internal review, release, and publishing process, so accepted contributions appear in a subsequent official release rather than being merged on GitHub.
 
-Note on support boundaries: AWS Support covers the product as published. Customer-made modifications themselves are not covered, and if a deployment deviates significantly from the official version, there is a practical limit to how effectively AWS can troubleshoot it. The underlying AWS services remain fully supported regardless.
+**Note on support boundaries:** AWS Support covers the product as published. Customer-made modifications themselves are not covered, and if a deployment deviates significantly from the official version, there is a practical limit to how effectively AWS can troubleshoot it. The underlying AWS services remain fully supported regardless.
 
 ### Q: Where is Innovation Sandbox installed/deployed?
 
-Innovation Sandbox is deployed into the customer's own AWS accounts using CloudFormation templates. See [Deployment & Prerequisites](#4-deployment--prerequisites) below and the [Implementation Guide](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/prerequisites.html) for details.
+Innovation Sandbox is deployed into the customer's own AWS accounts using CloudFormation templates. See [Deployment & prerequisites](#4-deployment--prerequisites) below and the [Implementation Guide](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/prerequisites.html) for details.
 
 ### Q: Are all AWS services available inside sandbox accounts?
 
@@ -82,37 +80,37 @@ Lease templates can be public or private. Public templates are visible to all en
 
 ---
 
-## 2. Features & Benefits
+## 2. Features & benefits
 
 ### Q: What are the main features of Innovation Sandbox?
 
-**Automated Environment Setup**
+**Automated environment setup**
 
 - Single-click CloudFormation deployment
 - Reduces sandbox setup time from days or weeks to seconds
 - Pre-configured SCP policies and guardrails aligned with best practices
 - Automated setup of sandbox Organizational Units (OUs)
 
-**Simple Web Interface**
+**Simple web interface**
 
 - User-friendly web front-end for administrators, managers, and users
 - Enables easy provisioning without technical expertise
 - Streamlined account management interface
 
-**Built-in Security and Governance**
+**Built-in security and governance**
 
 - Automated OUs with pre-configured policies
 - Workload isolation best practices
 - Service and Region restrictions enforced through customizable SCPs
 - Standardized guardrails across sandbox accounts
 
-**Cost & Account Lifecycle Management**
+**Cost & account lifecycle management**
 
 - Granular budget controls with automated alerts
 - Time-based account duration settings
 - Usage monitoring and reporting
 
-**Automatic Account Cleanup**
+**Automatic account cleanup**
 
 - Automated account recycling via AWS Nuke
 - Freeze (prevent new resource creation) or terminate (full cleanup) at configured thresholds
@@ -124,7 +122,7 @@ Lease templates can be public or private. Public templates are visible to all en
 - Automatically provisioned into sandbox accounts at lease creation
 - Configurable deployment strategies with region targeting, concurrency, and failure tolerance
 
-**Lease Management**
+**Lease management**
 
 - Direct lease assignment by managers
 - Frozen lease recovery
@@ -133,7 +131,7 @@ Lease templates can be public or private. Public templates are visible to all en
 
 ---
 
-## 3. Use Cases
+## 3. Use cases
 
 ### Q: Who can use Innovation Sandbox?
 
@@ -142,7 +140,7 @@ Innovation Sandbox is applicable to a wide variety of customers globally, includ
 - **Enterprise organizations** – give builders a safe, budget-controlled space to evaluate services, prototype, and run internal training without touching production environments.
 - **Universities and education institutions** – issue students real AWS accounts for coursework with per-student budgets, automatic expiration, and cleanup at the end of a class or semester.
 - **Government agencies** – enable experimentation inside tightly governed environments, with guardrails that can be tightened to meet agency policies.
-- **Research institutions** – let researchers quickly explore how AWS can address a research challenge, then either recycle the account or eject it with its resources intact to continue the work long-term (see [Leases, Accounts & Lifecycle](#6-leases-accounts--lifecycle)). Research IT teams value being able to issue temporary accounts quickly and clean them up if the researcher decides not to proceed.
+- **Research institutions** – let researchers quickly explore how AWS can address a research challenge, then either recycle the account or eject it with its resources intact to continue the work long-term (see [Can a sandbox account be promoted into a long-lived account?](#q-can-a-sandbox-account-be-promoted-into-a-long-lived-account-dev-test-or-production)). Research IT teams value being able to issue temporary accounts quickly and clean them up if the researcher decides not to proceed.
 - **AWS Partners** – build managed sandbox offerings on top of ISB for their own customers.
 
 ### Q: Can ISB be used in restricted or highly regulated environments to unlock innovation?
@@ -159,7 +157,7 @@ Yes. Several partners have built managed sandbox offerings on top of ISB. Partne
 
 ---
 
-## 4. Deployment & Prerequisites
+## 4. Deployment & prerequisites
 
 ### Q: What are the prerequisites for deploying ISB?
 
@@ -221,7 +219,7 @@ Treat the ISB Hub account as production infrastructure: place it in your standar
 
 ---
 
-## 5. Identity & Access Management
+## 5. Identity & access management
 
 ### Q: Does Innovation Sandbox offer SSO by default?
 
@@ -239,7 +237,7 @@ See the [IAM Identity Center documentation](https://docs.aws.amazon.com/singlesi
 
 ### Q: How do I configure ISB with an external IdP like Microsoft Entra ID?
 
-At a high level: create the three ISB groups in your IdP, sync them to IAM Identity Center via SCIM, configure the SAML application, and verify email attribute mapping. For the full walkthrough, follow the [Configuring External IdP](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/configuring-external-idp.html) documentation rather than working from this FAQ.
+At a high level: create the three ISB groups in your IdP, sync them to IAM Identity Center via SCIM, configure the SAML application, and verify email attribute mapping. For the full walkthrough, follow the [Configuring External IdP](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/configuring-external-idp.html) documentation rather than working from this FAQ. For Entra ID-specific tips, see [Integrating with Microsoft Entra ID](Guides#integrating-with-microsoft-entra-id).
 
 Two useful notes:
 
@@ -283,7 +281,7 @@ No. The default SCPs deny `iam:CreateUser` and protect ISB's control plane (IAM 
 
 ---
 
-## 6. Leases, Accounts & Lifecycle
+## 6. Leases, accounts & lifecycle
 
 ### Q: How does the lease model work?
 
@@ -303,7 +301,7 @@ It depends on how the lease template is configured. Budget thresholds can each t
 
 There is approximately a 24-hour delay in AWS cost data, so actual spend may briefly exceed a threshold before the configured action takes effect. Some organizations set internal thresholds slightly below the real limit to provide a buffer.
 
-Note: Freezing prevents further access by the end user, but it does not stop billing. Running resources continue to incur costs until the account is cleaned up.
+**Note:** Freezing prevents further access by the end user, but it does not stop billing. Running resources continue to incur costs until the account is cleaned up.
 
 ### Q: Can a frozen lease be recovered?
 
@@ -317,15 +315,15 @@ Yes. ISB has a built-in "Eject Account" feature that moves the account to an Exi
 - All user-created resources and Blueprint-deployed infrastructure are retained
 - ISB's SCPs stop applying once the account leaves ISB's OUs
 
-To put the ejected account to work in your environment: move it from the Exit OU into the appropriate OU in your organization (so your standard guardrails apply), re-establish access through your normal mechanism (IAM Identity Center assignments or federation), and optionally remove the leftover ISB artifacts (`InnovationSandbox-*` and `stacksets-exec-*` IAM roles). IAM Identity Center access granted through ISB is revoked at ejection.
+To put the ejected account to work in your environment: move it from the Exit OU into the appropriate OU in your organization (so your standard guardrails apply), re-establish access through your normal mechanism (IAM Identity Center assignments or federation), and optionally remove the leftover ISB artifacts (`InnovationSandbox-*` and `stacksets-exec-*` IAM roles). IAM Identity Center access granted through ISB is revoked at ejection. See [Moving prototypes to production](Guides#moving-prototypes-to-production) for how ejection compares with a code repository approach.
 
 ### Q: Can customers bring in their own existing accounts?
 
-Yes. Customers are required to create or supply the accounts themselves and onboard them into the pool. See [How does Innovation Sandbox create/vend accounts?](#4-deployment--prerequisites)
+Yes. Customers are required to create or supply the accounts themselves and onboard them into the pool. See [How does Innovation Sandbox create/vend accounts?](#q-how-does-innovation-sandbox-createvend-accounts)
 
 ---
 
-## 7. Blueprints & Customization
+## 7. Blueprints & customization
 
 ### Q: What are Blueprints?
 
@@ -364,13 +362,13 @@ Yes. Administrators can configure:
 
 Since Innovation Sandbox is open source, customers can also modify the source code directly for deeper customization.
 
-### Q: Does Innovation Sandbox integrate into a customer's LMS (Learning Management System)?
+### Q: Does Innovation Sandbox integrate into a customer's LMS (learning management system)?
 
 No. There is no direct LMS integration. However, ISB integrates into the customer's SSO environment, which makes it easy to give access to groups of users.
 
 ---
 
-## 8. SCPs & Guardrails
+## 8. SCPs & guardrails
 
 ### Q: How does ISB use Service Control Policies (SCPs)?
 
@@ -394,7 +392,7 @@ Yes. Customers can modify the SCPs to allow or deny additional services. When do
 
 See the [public roadmap](https://github.com/orgs/aws-solutions/projects/22) for planned improvements to SCP customization.
 
-Note: Manual changes to the ISB-managed SCPs can be overwritten by CloudFormation stack updates. Document your customizations and reapply them after upgrading.
+**Note:** Manual changes to the ISB-managed SCPs can be overwritten by CloudFormation stack updates. Document your customizations and reapply them after upgrading.
 
 ### Q: Can we apply additional SCPs to sandbox accounts?
 
@@ -416,7 +414,7 @@ This is commonly a cross-region inference issue. Many Bedrock models are served 
 
 ISB sandbox accounts are standard AWS accounts with standard access and resource permission mechanisms. ISB applies SCPs to limit services, budget enforcement, and automated cleanup. Within the scope of what SCPs allow, sandbox users have broad access.
 
-ISB is not designed to be a maximum-isolation sealed environment. For example, a user could potentially exfiltrate data from a sandbox account, just as they could from any AWS account. Customers with strict data isolation requirements should apply additional guardrails (VPC endpoint policies, tighter SCPs, network restrictions) as they would for any AWS account.
+ISB is not designed to be a maximum-isolation sealed environment. For example, a user could potentially exfiltrate data from a sandbox account, just as they could from any AWS account. Customers with strict data isolation requirements should apply additional guardrails (VPC endpoint policies, tighter SCPs, network restrictions) as they would for any AWS account. See [Strengthening sandbox isolation and outbound access restrictions](Guides#strengthening-sandbox-isolation-and-outbound-access-restrictions) for sample RCPs and SCPs.
 
 ### Q: Can customers lock Innovation Sandbox to particular regions?
 
@@ -424,7 +422,7 @@ Yes. ISB has a built-in managed regions configuration: sandbox activity is restr
 
 ---
 
-## 9. Account Cleanup & AWS Nuke
+## 9. Account cleanup & AWS Nuke
 
 ### Q: How does the recycling mechanism clean up accounts?
 
@@ -457,7 +455,7 @@ Yes. The AWS Nuke configuration (in AWS AppConfig in the Hub account) can be mod
 
 ---
 
-## 10. Cost, Billing & Credits
+## 10. Cost, billing & credits
 
 ### Q: What does Innovation Sandbox cost?
 
@@ -502,32 +500,38 @@ Customers have two options for applying credits:
 - **Account-level:** Credits apply to a single account only. Unused credits are lost.
 - **Org payer-level with credit sharing:** Define which sub-accounts are eligible. Good for directing credits specifically to sandbox accounts.
 
-Note: Credit sharing is a global setting. Credits from other AWS programs injected into the payer account (for example, MAP credits) will follow the same sharing rules. To avoid this, customers can create a dedicated AWS Organization for the ISB account pool.
+**Note:** Credit sharing is a global setting. Credits from other AWS programs injected into the payer account (for example, MAP credits) will follow the same sharing rules. To avoid this, customers can create a dedicated AWS Organization for the ISB account pool.
 
 ---
 
-## 11. Integration with Landing Zones & Control Tower
+## 11. Integration with landing zones & Control Tower
 
 ### Q: How does ISB interact with AWS Control Tower and LZA?
 
-ISB can coexist with Control Tower and LZA. Key considerations:
+ISB can coexist with Control Tower and LZA. ISB manages its own OU structure and SCPs, and it moves sandbox accounts between its nested lifecycle OUs (Entry, Available, Active, Frozen, CleanUp, Quarantine, Exit) as leases progress. If those nested OUs are enrolled in Control Tower, every move is flagged as drift, and Control Tower governance on them would conflict with the ISB-managed SCPs.
 
-- ISB manages its own OU structure and SCPs; Control Tower governance on those OUs would conflict
-- Control Tower drift: ISB moves accounts between OUs (based on lifecycle state), which Control Tower identifies as a drift violation
-- Two solutions: (1) exclude the ISB OU from Control Tower management, or (2) create a dedicated AWS Organization for ISB
-- LZA baseline resources deployed into sandbox accounts will be cleaned up by Nuke unless you configure Nuke to exclude them
+Customers handle this in one of three ways:
 
-Both patterns are adopted by customers depending on preference (stronger isolation vs. less management overhead).
+1. **Enroll the ISB parent OU, but not the nested account pool OUs (recommended).** Preventive controls (SCP-based guardrails) on the parent OU are inherited by the nested OUs, while account moves between the unenrolled nested OUs generate no drift.
+2. **Leave all ISB OUs outside Control Tower.** Simplest to operate; the sandbox environment is governed entirely by ISB's SCPs plus any custom SCPs you attach.
+3. **Create a dedicated AWS Organization for ISB.** Strongest isolation, with no drift findings and credit sharing scoped to sandbox accounts, at the cost of managing another organization.
+
+Enrolling every ISB OU and ignoring drift also works, but the constant drift notifications lose their signal value.
+
+Cleanup is also a factor. ISB's default AWS Nuke configuration already excludes Control Tower baseline resources, but LZA baseline resources deployed into sandbox accounts will be deleted by Nuke unless you configure Nuke to exclude them.
+
+For the full configuration, see [Deploying alongside AWS Control Tower](Guides#deploying-alongside-aws-control-tower).
 
 ### Q: How do I deploy ISB over an existing LZA environment?
 
 - Configure AWS Nuke to exclude LZA baseline resources from deletion
 - Add the ISB OU structure to the LZA config post-deployment
-- See the [LZA deployment guidance](https://catalog.us-east-1.prod.workshops.aws/workshops/23f635fc-dc98-4f75-8b91-6f334d0e22c3/en-US/5-appendix/lza-deployment) in the workshop appendix
+- See the [Deploying over Landing Zone Accelerator](Guides#deploying-over-landing-zone-accelerator) guide for step-by-step configuration
+- See also the [LZA deployment guidance](https://catalog.us-east-1.prod.workshops.aws/workshops/23f635fc-dc98-4f75-8b91-6f334d0e22c3/en-US/5-appendix/lza-deployment) in the workshop appendix
 
 ---
 
-## 12. Multi-Org, Multi-Instance & Scale
+## 12. Multi-org, multi-instance & scale
 
 ### Q: Can I deploy multiple ISB instances in the same AWS Organization?
 
@@ -543,13 +547,13 @@ ISB is in production at organizations ranging from small teams to large-scale de
 
 ---
 
-## 13. Upgrading, Roadmap & Support
+## 13. Upgrading, roadmap & support
 
 ### Q: How do I upgrade ISB to a new version?
 
 Follow the [Update the Solution](https://docs.aws.amazon.com/solutions/latest/innovation-sandbox-on-aws/update-the-solution.html) section of the Implementation Guide. The process involves updating the CloudFormation stacks.
 
-Note: Stack updates can overwrite manual changes to the ISB-managed SCPs and Nuke configuration. Document your customizations and reapply them after upgrading (custom SCPs attached as separate policies to the OUs are not affected).
+**Note:** Stack updates can overwrite manual changes to the ISB-managed SCPs and Nuke configuration. Document your customizations and reapply them after upgrading (custom SCPs attached as separate policies to the OUs are not affected).
 
 ### Q: Where can I track the ISB roadmap and upcoming releases?
 
@@ -559,7 +563,7 @@ Note: Stack updates can overwrite manual changes to the ISB-managed SCPs and Nuk
 ### Q: How do I submit feedback or request features?
 
 - Open an issue on [GitHub](https://github.com/aws-solutions/innovation-sandbox-on-aws/issues) for bugs, feature requests, and documentation feedback
-- Pull requests are also welcome, though they are not merged directly; accepted contributions are incorporated through AWS's internal review and release process and appear in a subsequent official release (see "Is Innovation Sandbox open source?" in [General Information](#1-general-information))
+- Pull requests are also welcome, though they are not merged directly; accepted contributions are incorporated through AWS's internal review and release process and appear in a subsequent official release (see [Is Innovation Sandbox open source?](#q-is-innovation-sandbox-open-source-can-customers-customize-it))
 - Open a case through [AWS Support](https://aws.amazon.com/support) for deployment-specific help
 
 ### Q: Where can customers find terms and conditions?
@@ -582,18 +586,18 @@ This error typically occurs when the CloudFormation stack is deployed to a diffe
 - Retry the cleanup
 - If all else fails, consider a clean uninstall/reinstall (reusing the same accounts)
 
-### Q: I get a 403 Permissions error or "Missing Authentication Token" in the ISB web UI.
+### Q: Why do I get a 403 permissions error or "Missing Authentication Token" in the ISB web UI?
 
 - **Session timeout:** Refresh your browser to re-authenticate
 - **Maintenance mode:** If enabled, Manager and User roles will receive 403 errors. Contact your Admin to disable maintenance mode in AWS AppConfig
 - **SAML callback URL:** Ensure it matches `https://<cloudfront-domain>/api/auth/login/callback`
 - **CloudFront configuration:** Verify the distribution is properly configured and accessible
 
-### Q: The Textract demo page shows a permissions error even with admin access.
+### Q: Why does the Textract demo page show a permissions error even with admin access?
 
 The Textract console demo page calls the `freetier` service behind the scenes. If the ISB SCP does not include `freetier` in its allowlist, this call is denied. Update the SCP to allow `freetier`, or use the Textract API directly.
 
-### Q: The ISB v1.1.7 health notification email has broken links.
+### Q: Why does the ISB v1.1.7 health notification email have broken links?
 
 A formatting issue was identified in the AWS Health event notification for v1.1.7. The reference URL in the email is malformed. Use the numbered links in the notification body ([1] through [5]) rather than the broken reference link at the bottom.
 
@@ -607,7 +611,7 @@ A formatting issue was identified in the AWS Health event notification for v1.1.
 
 ---
 
-## 15. Additional Resources
+## 15. Additional resources
 
 | Resource | Link |
 |---|---|
